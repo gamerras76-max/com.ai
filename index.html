@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>My AI Assistant</title>
+<style>
+body{
+font-family: Arial;
+background:#0f172a;
+color:white;
+text-align:center;
+}
+
+#chatbox{
+width:90%;
+max-width:500px;
+margin:auto;
+background:#1e293b;
+padding:20px;
+border-radius:10px;
+height:300px;
+overflow:auto;
+}
+
+input{
+width:70%;
+padding:10px;
+border:none;
+border-radius:5px;
+}
+
+button{
+padding:10px;
+background:#3b82f6;
+color:white;
+border:none;
+border-radius:5px;
+}
+</style>
+</head>
+
+<body>
+
+<h2>My AI Assistant 🤖</h2>
+
+<div id="chatbox"></div>
+
+<br>
+
+<input id="userInput" placeholder="Type or search..." />
+<button onclick="send()">Send</button>
+
+<script>
+
+function send(){
+
+let input=document.getElementById("userInput").value;
+let chat=document.getElementById("chatbox");
+
+chat.innerHTML += "<p><b>You:</b> "+input+"</p>";
+
+let reply="";
+
+if(input.includes("hello"))
+reply="Hello! Main tumhara AI assistant hoon.";
+
+else if(input.includes("free fire"))
+reply="Free Fire mein headshot ke liye sensitivity high rakho.";
+
+else if(input.includes("time"))
+reply="Abhi ka time: "+new Date().toLocaleTimeString();
+
+else
+reply="Main abhi seekh raha hoon. Tum aur command add kar sakte ho.";
+
+chat.innerHTML += "<p><b>AI:</b> "+reply+"</p>";
+
+document.getElementById("userInput").value="";
+chat.scrollTop=chat.scrollHeight;
+
+}
+
+document.addEventListener("keypress",function(e){
+if(e.key==="Enter") send();
+});
+
+</script>
+
+</body>
+</html>
